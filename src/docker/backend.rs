@@ -231,8 +231,7 @@ fn podman_disks(home: &Path, name: &str) -> Vec<PathBuf> {
         .filter(|path| {
             let file = path
                 .file_name()
-                .map(|file| file.to_string_lossy().into_owned())
-                .unwrap_or_default();
+                .map_or_default(|file| file.to_string_lossy().into_owned());
             file.starts_with(name)
                 && Path::new(&file)
                     .extension()

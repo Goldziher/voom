@@ -212,8 +212,8 @@ fn run_command(command: &mut Command, deadline: Instant) -> io::Result<Completed
 
     Ok(Completed {
         code,
-        stdout: stdout.map(join_reader).unwrap_or_default(),
-        stderr: stderr.map(join_reader).unwrap_or_default(),
+        stdout: stdout.map_or_default(join_reader),
+        stderr: stderr.map_or_default(join_reader),
         timed_out,
     })
 }

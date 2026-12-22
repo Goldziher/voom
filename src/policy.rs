@@ -204,11 +204,11 @@ mod tests {
     #[test]
     fn should_parse_every_documented_duration_unit() {
         assert_eq!(parse_duration("45s").unwrap(), Duration::from_secs(45));
-        assert_eq!(parse_duration("30m").unwrap(), Duration::from_secs(1_800));
-        assert_eq!(parse_duration("12h").unwrap(), Duration::from_secs(43_200));
-        assert_eq!(parse_duration("7d").unwrap(), Duration::from_secs(604_800));
-        assert_eq!(parse_duration("2w").unwrap(), Duration::from_secs(1_209_600));
-        assert_eq!(parse_duration(" 1d ").unwrap(), Duration::from_secs(86_400));
+        assert_eq!(parse_duration("30m").unwrap(), Duration::from_mins(30));
+        assert_eq!(parse_duration("12h").unwrap(), Duration::from_hours(12));
+        assert_eq!(parse_duration("7d").unwrap(), Duration::from_hours(168));
+        assert_eq!(parse_duration("2w").unwrap(), Duration::from_hours(336));
+        assert_eq!(parse_duration(" 1d ").unwrap(), Duration::from_hours(24));
     }
 
     /// A bare number could mean seconds or days. Guessing is not acceptable for a value whose
@@ -247,12 +247,12 @@ mod tests {
     #[test]
     fn should_hold_an_artifact_younger_than_min_age() {
         let policy = KeepPolicy {
-            min_age: Some(Duration::from_secs(604_800)),
+            min_age: Some(Duration::from_hours(168)),
             ..KeepPolicy::default()
         };
         let now = SystemTime::UNIX_EPOCH + Duration::from_secs(1_000_000);
         let recent = now - Duration::from_secs(3_600);
-        let old = now - Duration::from_secs(1_209_600);
+        let old = now - Duration::from_hours(336);
 
         let held = policy.holds_by_age(recent, now).expect("a recent artifact is held");
         assert!(matches!(held, SkipReason::KeptByPolicy { rule: "min_age", .. }));
@@ -280,19 +280,19 @@ mod tests {
     #[test]
     fn should_narrow_rather_than_replace_when_merging() {
         let base = KeepPolicy {
-            min_age: Some(Duration::from_secs(604_800)),
+            min_age: Some(Duration::from_hours(168)),
             min_size: Some(1_000_000),
             max_size: Some(50_000_000_000),
         };
         let override_age = KeepPolicy {
-            min_age: Some(Duration::from_secs(86_400)),
+            min_age: Some(Duration::from_hours(24)),
             ..KeepPolicy::default()
         };
         let merged = base.narrow(override_age);
 
         assert_eq!(
             merged.min_age,
-            Some(Duration::from_secs(86_400)),
+            Some(Duration::from_hours(24)),
             "the named key is overridden"
         );
         assert_eq!(merged.min_size, base.min_size, "unnamed keys survive");

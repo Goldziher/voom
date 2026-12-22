@@ -38,11 +38,11 @@ pub const SCHEMA_VERSION: u32 = 1;
 /// How old an unused image or an idle cache record must be before it is pruned.
 ///
 /// A week keeps what a working week reuses and drops what only a month-old branch would.
-pub const DEFAULT_MAX_AGE: Duration = Duration::from_secs(7 * 24 * 60 * 60);
+pub const DEFAULT_MAX_AGE: Duration = Duration::from_hours(168);
 
 /// How long one prune command or the VM trim may run. Pruning tens of gigabytes of layers, or
 /// trimming a large sparse disk, is minutes; an hour would be a hung daemon.
-pub const DEFAULT_TIMEOUT: Duration = Duration::from_secs(15 * 60);
+pub const DEFAULT_TIMEOUT: Duration = Duration::from_mins(15);
 
 /// How long a read-only query (`version`, `system df`, `context inspect`) may take. `system df -v`
 /// measures every volume and took 1.4 s over 158 of them; a minute is a daemon that is not

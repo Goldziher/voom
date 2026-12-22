@@ -36,9 +36,12 @@ This is the most common contribution. The checklist:
 1. **Find a marker file that *proves* the ecosystem.** Not one that's commonly present —
    one that proves it. `build.zig` proves Zig. `Makefile` proves nothing. If you cannot find
    one, stop and open an issue instead; an ambiguous marker is worse than no entry.
+
 2. **Determine the anchor.** Is the marker a sibling of the artifact, or can it be up to `n`
    levels above? For `Ancestor(n)`, justify `n` from real project layouts.
+
 3. **Add the entry** to the right module under `src/catalog/`.
+
 4. **Check the fixtures the harness generates for you.** `tests/catalog_fixtures.rs` iterates
    `CATALOG`, so adding an entry automatically gets it:
    - marker present + artifact present → the artifact is removed;
@@ -51,9 +54,11 @@ This is the most common contribution. The checklist:
    climbs, it owes a nesting test of its own. See
    `should_sweep_a_nested_dotnet_artifact_and_stop_at_the_ancestor_bound` in `tests/safety.rs`
    for the shape.
+
 5. **Mark ambiguous artifacts `default_on: false`** with a `note` explaining the opt-in —
    for names that are also plausible source directories in that ecosystem (`build/`,
    `bin/`, `pkg/`) or where removal is expensive rather than cheap (`.venv/`).
+
 6. **Update the docs**: the ecosystem table in `README.md` and the table in
    [`adrs/0003-builtin-catalog.md`](adrs/0003-builtin-catalog.md).
 

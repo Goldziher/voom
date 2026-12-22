@@ -38,7 +38,7 @@ pub const SCHEMA_VERSION: u32 = 1;
 /// A week: long enough that a worktree parked over a weekend keeps its warm analysis cache,
 /// short enough that the fortnight-old ticket branches a monorepo accumulates do not each hold
 /// on to several gigabytes.
-pub const DEFAULT_MAX_AGE: Duration = Duration::from_secs(7 * 24 * 60 * 60);
+pub const DEFAULT_MAX_AGE: Duration = Duration::from_hours(168);
 
 /// The file Bazel writes into an output base's root, naming the workspace that owns it.
 ///

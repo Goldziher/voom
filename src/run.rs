@@ -620,7 +620,7 @@ mod tests {
     fn should_hold_a_freshly_modified_artifact_when_min_age_is_set() {
         let fixture = tree(&["Cargo.toml", "target/debug/app"]);
         let keep = KeepPolicy {
-            min_age: Some(Duration::from_secs(86_400)),
+            min_age: Some(Duration::from_hours(24)),
             ..KeepPolicy::default()
         };
         let result = run(&with_keep(fixture.path(), keep)).expect("the run completes");
@@ -637,11 +637,11 @@ mod tests {
     fn should_hold_an_artifact_whose_root_is_old_but_which_is_being_written_inside() {
         let fixture = tree(&["Cargo.toml", "target/debug/app"]);
         let root = fixture.path().join("target");
-        let old = std::time::SystemTime::now() - Duration::from_secs(86_400 * 30);
+        let old = std::time::SystemTime::now() - Duration::from_hours(720);
         crate::testing::set_modified(&root, old);
 
         let keep = KeepPolicy {
-            min_age: Some(Duration::from_secs(86_400)),
+            min_age: Some(Duration::from_hours(24)),
             ..KeepPolicy::default()
         };
         let result = run(&with_keep(fixture.path(), keep)).expect("the run completes");

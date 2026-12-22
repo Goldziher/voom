@@ -233,7 +233,7 @@ fn should_skip_a_repository_mid_rebase_and_name_it() {
         entry.steps
     );
     assert!(entry.steps.is_empty(), "nothing may run in a repository mid-rebase");
-    let reason = entry.skipped.as_ref().map(ToString::to_string).unwrap_or_default();
+    let reason = entry.skipped.as_ref().map_or_default(ToString::to_string);
     assert!(
         reason.contains("rebase-merge"),
         "the reason must name the marker, not just say `skipped`: {reason}"

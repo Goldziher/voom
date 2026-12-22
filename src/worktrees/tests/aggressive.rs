@@ -214,7 +214,7 @@ fn should_respect_an_explicit_stale_age_for_an_aggressive_detached_checkout() {
         &[main.parent().unwrap().to_path_buf()],
         WorktreeOptions {
             aggressive: true,
-            stale_after: Some(Duration::from_secs(86400)),
+            stale_after: Some(Duration::from_hours(24)),
             ..WorktreeOptions::default()
         },
     );

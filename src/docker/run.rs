@@ -81,8 +81,8 @@ pub fn run(program: &str, args: &[String], timeout: Duration) -> Result<String, 
     let stdout = reader(child.stdout.take());
     let stderr = reader(child.stderr.take());
     let outcome = wait_with_deadline(&mut child, Instant::now() + timeout);
-    let stdout = stdout.map(join_reader).unwrap_or_default();
-    let stderr = stderr.map(join_reader).unwrap_or_default();
+    let stdout = stdout.map_or_default(join_reader);
+    let stderr = stderr.map_or_default(join_reader);
 
     match outcome {
         Err(error) => Err(Failure::Failed {

@@ -137,7 +137,7 @@ fn should_remove_a_base_whose_live_workspace_has_not_been_built_in_for_too_long(
 
     assert!(matches!(
         &result.output_bases[0].state,
-        OutputBaseState::Stale { idle, .. } if *idle > Duration::from_secs(29 * 86_400)
+        OutputBaseState::Stale { idle, .. } if *idle > Duration::from_hours(696)
     ));
     assert!(!root.join("abc").exists(), "the stale base is gone");
     assert!(owner.exists(), "the workspace itself is never touched");

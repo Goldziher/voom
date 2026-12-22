@@ -429,7 +429,7 @@ fn should_never_treat_a_detached_head_no_ref_reaches_as_stale() {
     let git_dir = git(&path, &["rev-parse", "--path-format=absolute", "--git-dir"]).unwrap();
     crate::testing::set_modified(
         &Path::new(git_dir.trim()).join("logs/HEAD"),
-        std::time::SystemTime::now() - Duration::from_secs(90 * 86_400),
+        std::time::SystemTime::now() - Duration::from_hours(2160),
     );
 
     let result = prune_stale(&main, 30);

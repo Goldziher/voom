@@ -421,7 +421,7 @@ fn should_not_let_a_per_ecosystem_override_release_an_artifact_a_flag_held() {
     let options = RunOptions {
         flags: Flags {
             keep: KeepPolicy {
-                min_age: Some(Duration::from_secs(30 * 86_400)),
+                min_age: Some(Duration::from_hours(720)),
                 ..KeepPolicy::default()
             },
             ..Flags::default()
@@ -456,7 +456,7 @@ fn should_not_let_a_path_rule_release_an_artifact_a_flag_held() {
     let options = RunOptions {
         flags: Flags {
             keep: KeepPolicy {
-                min_age: Some(Duration::from_secs(30 * 86_400)),
+                min_age: Some(Duration::from_hours(720)),
                 ..KeepPolicy::default()
             },
             ..Flags::default()
@@ -484,7 +484,7 @@ fn should_resolve_the_bazel_section_with_the_flag_above_every_file() {
         .and_then(|resolver| resolver.root_config())
         .expect("the configuration resolves");
     assert!(resolved.bazel);
-    assert_eq!(resolved.bazel_max_age, Some(Duration::from_secs(14 * 86_400)));
+    assert_eq!(resolved.bazel_max_age, Some(Duration::from_hours(336)));
 
     run_options.flags.bazel = Some(false);
     let resolved = voom::run::resolver_for(root.path(), &run_options)
@@ -520,18 +520,18 @@ fn should_resolve_the_docker_section_off_by_default_with_the_flag_above_every_fi
 
     let from_file = resolve(Some(machine.clone()), Flags::default());
     assert!(from_file.docker);
-    assert_eq!(from_file.docker_max_age, Some(Duration::from_secs(3 * 86_400)));
+    assert_eq!(from_file.docker_max_age, Some(Duration::from_hours(72)));
 
     let from_flag = resolve(
         Some(machine),
         Flags {
-            docker_max_age: Some(Duration::from_secs(86_400)),
+            docker_max_age: Some(Duration::from_hours(24)),
             ..Flags::default()
         },
     );
     assert_eq!(
         from_flag.docker_max_age,
-        Some(Duration::from_secs(86_400)),
+        Some(Duration::from_hours(24)),
         "the flag wins"
     );
 

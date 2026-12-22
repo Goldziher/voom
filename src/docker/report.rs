@@ -361,7 +361,7 @@ mod tests {
     fn result(lanes: Vec<Lane>, trim: Option<Trim>, dry_run: bool) -> DockerPruneResult {
         DockerPruneResult {
             dry_run,
-            max_age: Duration::from_secs(7 * 86_400),
+            max_age: Duration::from_hours(168),
             volumes: Some(VolumeScope::Anonymous),
             skipped: None,
             endpoint: Some("unix:///home/dev/.colima/default/docker.sock".to_owned()),

@@ -176,8 +176,7 @@ fn entry_name(source: &Path, force: bool) -> OsString {
     let sequence = SEQUENCE.fetch_add(1, Ordering::Relaxed);
     let name: String = source
         .file_name()
-        .map(|name| name.to_string_lossy().chars().take(NAME_KEPT).collect())
-        .unwrap_or_default();
+        .map_or_default(|name| name.to_string_lossy().chars().take(NAME_KEPT).collect());
     let mode = if force { FORCED } else { PLAIN };
     OsString::from(format!("{nanos}-{}-{sequence}-{mode}-{name}", std::process::id()))
 }

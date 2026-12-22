@@ -45,7 +45,7 @@ const SCRATCH_DIR_NAME: &str = "tmp";
 
 /// The shortest quiet period this ADR found unsafe to go below, not a period confirmed long
 /// enough — see `adrs/0015-claude-code-job-scratch.md`.
-pub const DEFAULT_MIN_AGE: Duration = Duration::from_secs(14 * 24 * 60 * 60);
+pub const DEFAULT_MIN_AGE: Duration = Duration::from_hours(336);
 
 #[derive(Debug, Deserialize)]
 struct State {

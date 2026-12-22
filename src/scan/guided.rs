@@ -304,7 +304,7 @@ impl Tree<'_> {
                     // A tracked directory replaced by something else is untracked content.
                     return self.offer(&child_path, false, metadata.file_type().is_symlink());
                 }
-                let name = child_path.file_name().map(OsStr::to_owned).unwrap_or_default();
+                let name = child_path.file_name().map_or_default(OsStr::to_owned);
                 match self.visitor.decide(&child_path, &name, true, false, false, self.sender) {
                     WalkState::Continue => self.visit(*child, &child_path, &metadata),
                     _ => Vec::new(),
@@ -357,7 +357,7 @@ impl Tree<'_> {
     /// Hands one entry to the visitor, returning it when it is a directory to walk.
     fn offer(&self, path: &Path, is_dir: bool, is_symlink: bool) -> Vec<PathBuf> {
         use std::os::unix::fs::MetadataExt;
-        let name = path.file_name().map(OsStr::to_owned).unwrap_or_default();
+        let name = path.file_name().map_or_default(OsStr::to_owned);
         if is_dir
             && self.visitor.options.one_file_system
             && std::fs::symlink_metadata(path).is_ok_and(|metadata| metadata.dev() != self.dev)

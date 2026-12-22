@@ -337,12 +337,12 @@ mod tests {
     fn should_find_the_newest_file_below_a_directory_rather_than_the_directory_itself() {
         let fixture = tree(&["artifact/debug/deps/app.o"]);
         let root = fixture.path().join("artifact");
-        let old = std::time::SystemTime::now() - std::time::Duration::from_secs(86_400 * 30);
+        let old = std::time::SystemTime::now() - std::time::Duration::from_hours(720);
         crate::testing::set_modified(&root, old);
 
         let newest = newest_mtime(&root).expect("the tree has a timestamp");
         assert!(
-            newest > old + std::time::Duration::from_secs(86_400),
+            newest > old + std::time::Duration::from_hours(24),
             "a fresh file below an old root is seen"
         );
     }

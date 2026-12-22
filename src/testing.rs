@@ -149,7 +149,7 @@ mod tests {
     fn should_date_a_directory_into_the_past() {
         let fixture = tree(&["artifact/file.txt"]);
         let root = fixture.path().join("artifact");
-        let old = std::time::SystemTime::now() - std::time::Duration::from_secs(86_400 * 30);
+        let old = std::time::SystemTime::now() - std::time::Duration::from_hours(720);
 
         set_modified(&root, old);
 

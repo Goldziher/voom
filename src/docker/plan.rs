@@ -229,7 +229,7 @@ mod tests {
     const FIXTURE: &str = include_str!("../../tests/fixtures/docker/df_verbose.json");
     /// 2026-10-17 00:00:00 UTC, the day the fixture was recorded.
     const NOW: i64 = 1_792_195_200;
-    const WEEK: Duration = Duration::from_secs(7 * 86_400);
+    const WEEK: Duration = Duration::from_hours(168);
 
     fn usage() -> DiskUsage {
         parse_usage(FIXTURE).expect("the recorded fixture parses")
@@ -268,7 +268,7 @@ mod tests {
 
     #[test]
     fn should_widen_the_image_set_as_the_age_shrinks() {
-        let lane = images(&usage(), NOW, Duration::from_secs(86_400));
+        let lane = images(&usage(), NOW, Duration::from_hours(24));
         assert_eq!(lane.candidates, 3, "the 2-day-old erlang image is now past the limit");
     }
 
